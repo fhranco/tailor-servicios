@@ -25,6 +25,31 @@ const nextConfig = {
         destination: '/:path*',
         permanent: true,
       },
+      {
+        source: '/index.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/index.php',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/sobre-nosotros',
+        destination: '/nosotros',
+        permanent: true,
+      },
+      {
+        source: '/servicios/portal-de-empleo',
+        destination: '/postulantes',
+        permanent: true,
+      },
+      {
+        source: '/hello-world',
+        destination: '/blog',
+        permanent: true,
+      },
     ];
   },
   async headers() {
