@@ -136,14 +136,14 @@ export default async function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/impulsando-el-desarrollo-mobile.webp"
+          href="/tailor-hero-1-mobile.webp"
           media="(max-width: 768px)"
           fetchPriority="high"
         />
         <link
           rel="preload"
           as="image"
-          href="/impulsando-el-desarrollo.webp"
+          href="/tailor-hero-1.webp"
           media="(min-width: 769px)"
           fetchPriority="high"
         />

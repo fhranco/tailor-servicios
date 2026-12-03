@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { getAllBlogSlugs } from '@/data/blogPosts';
+import { blogArticlesEs } from '@/data/blogPosts';
 
 const BASE_URL = 'https://tailorservicios.cl';
 
@@ -21,16 +21,20 @@ const baseRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Fecha real de la última actualización mayor verificada
-  const LAST_MODIFIED_RELEASE = '2026-10-02';
-  const blogArticleRoutes = getAllBlogSlugs().map(slug => `/blog/${slug}`);
-  const routes = [...baseRoutes, ...blogArticleRoutes];
+  const LAST_MODIFIED_RELEASE = '2026-12-02';
+  const blogLastModMap = new Map(
+    blogArticlesEs.map((article) => [`/blog/${article.slug}`, article.isoDate || LAST_MODIFIED_RELEASE])
+  );
+  const routes = [...baseRoutes, ...blogArticlesEs.map((article) => `/blog/${article.slug}`)];
   const entries: MetadataRoute.Sitemap = [];
 
   routes.forEach((route) => {
+    const lastMod = blogLastModMap.get(route) || LAST_MODIFIED_RELEASE;
+
     // Versión en Español (por defecto, as-needed)
     entries.push({
       url: `${BASE_URL}${route}`,
-      lastModified: LAST_MODIFIED_RELEASE,
+      lastModified: lastMod,
       changeFrequency: route === '' ? 'weekly' : 'monthly',
       priority: route === '' ? 1.0 : route === '/servicios' || route === '/candidatos' ? 0.9 : 0.7,
       alternates: {
@@ -44,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Versión en Inglés
     entries.push({
       url: `${BASE_URL}/en${route}`,
-      lastModified: LAST_MODIFIED_RELEASE,
+      lastModified: lastMod,
       changeFrequency: route === '' ? 'weekly' : 'monthly',
       priority: route === '' ? 0.9 : route === '/servicios' || route === '/candidatos' ? 0.8 : 0.6,
       alternates: {
