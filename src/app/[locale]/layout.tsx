@@ -25,12 +25,12 @@ export async function generateMetadata({
   const canonicalUrl = `https://tailorservicios.cl${canonicalPath}`;
 
   const title = isEn
-    ? "Tailor Servicios | HR Consulting & Talent Acquisition in Chile"
-    : "Tailor Servicios | Consultoría en Recursos Humanos y Gestión del Talento";
+    ? "Tailor Servicios | HR Consulting in Punta Arenas & Santiago, Chile"
+    : "Tailor Servicios | Consultoría RRHH en Punta Arenas y Santiago";
 
   const description = isEn
-    ? "Strategic HR consulting, recruitment & headhunting, personnel management, and organizational development with active operations in Punta Arenas and Santiago, Chile."
-    : "Consultoría estratégica en Reclutamiento y Selección, Gestión de Personas y Desarrollo Organizacional con presencia y despliegue operativo en Punta Arenas y Santiago de Chile.";
+    ? "Strategic HR consulting, recruitment & headhunting, personnel management, and organizational development with +20 years of experience in Punta Arenas, Magallanes, and Santiago, Chile."
+    : "Consultoría estratégica en Recursos Humanos, Reclutamiento, Selección y Headhunting con +20 años de experiencia y presencia en Punta Arenas, Magallanes y Santiago de Chile.";
 
   return {
     metadataBase: new URL('https://tailorservicios.cl'),

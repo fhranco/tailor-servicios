@@ -3,10 +3,12 @@ import React from 'react';
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
   const isEn = locale === 'en';
   return {
-    title: isEn ? 'Corporate Solutions & Headhunting' : 'Soluciones para Empresas',
+    title: isEn
+      ? 'Corporate HR Solutions & Executive Headhunting'
+      : 'Soluciones RRHH para Empresas en Punta Arenas y Santiago',
     description: isEn
-      ? 'Strategic HR consulting and executive recruitment tailored for companies operating in Magallanes, Santiago, and across Chile.'
-      : 'Atracción de talento estratégico, consultoría de dotaciones y selección ejecutiva a medida para empresas en Magallanes, Santiago y todo Chile.',
+      ? 'Reduce hiring risks with strategic HR consulting, workforce planning, and executive headhunting tailored for companies in Magallanes, Santiago, and across Chile.'
+      : 'Impulsa tu equipo con atracción de talento estratégico, consultoría de dotaciones y selección ejecutiva a medida para empresas en Magallanes, Santiago y todo Chile.',
     alternates: {
       canonical: isEn ? 'https://tailorservicios.cl/en/empresas' : 'https://tailorservicios.cl/empresas',
       languages: {

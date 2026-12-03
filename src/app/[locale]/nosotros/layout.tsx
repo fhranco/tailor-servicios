@@ -3,10 +3,12 @@ import React from 'react';
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
   const isEn = locale === 'en';
   return {
-    title: isEn ? 'About Us' : 'Sobre Nosotros',
+    title: isEn
+      ? 'About Tailor Servicios | +20 Years in HR Consulting'
+      : 'Nosotros | +20 Años en Consultoría RRHH en Magallanes y Santiago',
     description: isEn
-      ? 'Discover Tailor Servicios: strategic HR consulting, executive headhunting, and people management in Punta Arenas and Santiago, Chile.'
-      : 'Conoce más sobre Tailor Servicios, consultora líder en Recursos Humanos, Reclutamiento y Selección y Gestión de Personas con presencia en Magallanes y Santiago de Chile.',
+      ? 'Meet Tailor Servicios: +20 years leading strategic HR consulting, executive headhunting, and people management in Punta Arenas and Santiago, Chile.'
+      : 'Conoce a Tailor Servicios: más de 20 años liderando Consultoría en Recursos Humanos, Selección de Personal y Desarrollo Organizacional en Punta Arenas y Santiago.',
     alternates: {
       canonical: isEn ? 'https://tailorservicios.cl/en/nosotros' : 'https://tailorservicios.cl/nosotros',
       languages: {

@@ -6,10 +6,12 @@ import ContactSection from "@/components/ContactSection";
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
   const isEn = locale === 'en';
   return {
-    title: isEn ? 'Industry Specialization' : 'Especialización por Industria',
+    title: isEn
+      ? 'Industry Specialization: Energy, Aquaculture & Tourism'
+      : 'Especialización en Energía, Acuicultura, Logística y Turismo',
     description: isEn 
-      ? 'Discover our strategic industry specializations in Aquaculture, Energy, Logistics, and Tourism in southern Chile.'
-      : 'Conoce nuestras industrias estratégicas de especialización en Acuicultura, Energía, Logística y Turismo en el sur de Chile.',
+      ? 'Specialized talent recruitment and HR consulting for Aquaculture, Energy, Maritime Logistics, Aviation, and Tourism in southern Chile and Magallanes.'
+      : 'Reclutamiento especializado y gestión de personas para industrias estratégicas en Magallanes y el sur de Chile: Energía, Acuicultura, Logística y Turismo.',
     alternates: {
       canonical: isEn ? 'https://tailorservicios.cl/en/especializacion' : 'https://tailorservicios.cl/especializacion',
       languages: {
