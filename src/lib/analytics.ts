@@ -4,6 +4,7 @@
  */
 
 export const GA_MEASUREMENT_ID = 'G-15335FB34S';
+export const GTM_ID = 'GTM-MKLN6LNC';
 
 /**
  * Verifica si el usuario ha otorgado consentimiento expreso para analítica

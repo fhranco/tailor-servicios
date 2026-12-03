@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { GA_MEASUREMENT_ID, hasAnalyticsConsent, deleteGACookies } from '@/lib/analytics';
+import { GA_MEASUREMENT_ID, GTM_ID, hasAnalyticsConsent, deleteGACookies } from '@/lib/analytics';
 
 /**
  * Componente Google Analytics 4 (GA4) con Carga Condicional y Consentimiento
@@ -48,7 +48,20 @@ export default function GoogleAnalytics() {
     // 0. Reactivar medición en la ventana si fue previamente desactivada por revocación
     (window as any)[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
 
-    // 1. Inyectar script oficial de Google Tag Manager de manera asíncrona
+    // 1. Inyectar scripts oficiales de Google Tag Manager (GTM) y GA4 de manera asíncrona tras consentimiento
+    (window as any).dataLayer = (window as any).dataLayer || [];
+    if (GTM_ID && !document.getElementById('gtm-script')) {
+      (window as any).dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js',
+      });
+      const gtmScript = document.createElement('script');
+      gtmScript.id = 'gtm-script';
+      gtmScript.async = true;
+      gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+      document.head.appendChild(gtmScript);
+    }
+
     if (!document.getElementById('ga4-script')) {
       const script = document.createElement('script');
       script.id = 'ga4-script';
@@ -57,8 +70,7 @@ export default function GoogleAnalytics() {
       document.head.appendChild(script);
     }
 
-    // 2. Inicializar dataLayer y función gtag global conforme al estándar oficial de Google
-    (window as any).dataLayer = (window as any).dataLayer || [];
+    // 2. Inicializar función gtag global conforme al estándar oficial de Google
     function gtag(..._args: any[]) {
       // eslint-disable-next-line prefer-rest-params
       (window as any).dataLayer.push(arguments);
