@@ -76,6 +76,13 @@ export async function generateMetadata({
       description,
       images: ["/tailor-servicios-horizontal.jpeg"],
     },
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? {
+          verification: {
+            google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+          },
+        }
+      : {}),
   };
 }
 
@@ -97,36 +104,63 @@ export default async function RootLayout({
   // 3. Obtener mensajes para el cliente
   const messages = await getMessages();
 
-  // 4. Datos estructurados JSON-LD Schema.org para Organización
+  // 4. Datos estructurados JSON-LD Schema.org (@graph: Organization/ProfessionalService + WebSite)
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Tailor Servicios",
-    "legalName": "Servicios Industriales Tailor SpA",
-    "url": "https://tailorservicios.cl",
-    "logo": "https://tailorservicios.cl/tailor-servicios-horizontal.jpeg",
-    "image": "https://tailorservicios.cl/tailor-servicios-horizontal.jpeg",
-    "description": "Consultoría estratégica en Reclutamiento, Selección de Personal, Gestión de Personas y Desarrollo Organizacional con presencia en Punta Arenas y Santiago de Chile.",
-    "telephone": "+56-9-3899-3516",
-    "email": "contacto@tailorservicios.cl",
-    "address": [
+    "@graph": [
       {
-        "@type": "PostalAddress",
-        "addressLocality": "Punta Arenas",
-        "addressRegion": "Región de Magallanes y de la Antártica Chilena",
-        "addressCountry": "CL"
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "https://tailorservicios.cl/#organization",
+        "name": "Tailor Servicios",
+        "legalName": "Servicios Industriales Tailor SpA",
+        "url": "https://tailorservicios.cl",
+        "logo": "https://tailorservicios.cl/tailor-servicios-horizontal.jpeg",
+        "image": "https://tailorservicios.cl/tailor-servicios-horizontal.jpeg",
+        "description": "Consultoría estratégica en Reclutamiento, Selección de Personal, Gestión de Personas y Desarrollo Organizacional con presencia en Punta Arenas y Santiago de Chile.",
+        "telephone": "+56-9-3899-3516",
+        "email": "contacto@tailorservicios.cl",
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Región de Magallanes y de la Antártica Chilena" },
+          { "@type": "AdministrativeArea", "name": "Región Metropolitana de Santiago" },
+          { "@type": "Country", "name": "Chile" }
+        ],
+        "knowsAbout": [
+          "Reclutamiento y Selección de Personal",
+          "Headhunting",
+          "Desarrollo Organizacional",
+          "Gestión de Personas",
+          "Consultoría en Recursos Humanos"
+        ],
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Punta Arenas",
+            "addressRegion": "Región de Magallanes y de la Antártica Chilena",
+            "addressCountry": "CL"
+          },
+          {
+            "@type": "PostalAddress",
+            "addressLocality": "Santiago",
+            "addressRegion": "Región Metropolitana",
+            "addressCountry": "CL"
+          }
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/company/tailor-servicios/posts/?feedView=all",
+          "https://www.instagram.com/tailorservicios/",
+          "https://www.facebook.com/tailorservi"
+        ]
       },
       {
-        "@type": "PostalAddress",
-        "addressLocality": "Santiago",
-        "addressRegion": "Región Metropolitana",
-        "addressCountry": "CL"
+        "@type": "WebSite",
+        "@id": "https://tailorservicios.cl/#website",
+        "url": "https://tailorservicios.cl",
+        "name": "Tailor Servicios",
+        "inLanguage": ["es-CL", "en-US"],
+        "publisher": {
+          "@id": "https://tailorservicios.cl/#organization"
+        }
       }
-    ],
-    "sameAs": [
-      "https://www.linkedin.com/company/tailor-servicios/posts/?feedView=all",
-      "https://www.instagram.com/tailorservicios/",
-      "https://www.facebook.com/tailorservi"
     ]
   };
 
